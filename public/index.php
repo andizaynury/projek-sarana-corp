@@ -1,6 +1,6 @@
 <?php
 session_start();
-require __DIR__ . '/config.php';
+require __DIR__ . '/../config.php';
 
 function e($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); }
 

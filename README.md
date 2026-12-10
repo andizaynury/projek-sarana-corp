@@ -1,19 +1,31 @@
-# teknologi
-PHP native + SQLite
+# Absensi Karyawan OS
+
+PHP native + SQLite. Tanpa framework, tanpa composer.
 
 ## Kebutuhan
-- PHP 7.4
+- PHP 7.4 atau lebih baru (atau XAMPP)
 - Ekstensi pdo_sqlite aktif
 
-## Panduan:
+## Cara menjalankan
 
-### xamp/laragon
-1. buka terminal di dalam laragon/xamp jika laragon `C:\laragon\www` lalu jalankan prompt ini `git clone https://github.com/andizaynury/projek-sarana-corp.git`
-2. lalu `cd projek-saran-corp`
-3. sebelum buka di browser jalankan dulu laragon/xamp
-4. lalu Buka `http://localhost/projek-sarana-corp/public/`
+### Opsi A: server bawaan PHP
+1. Ekstrak ZIP.
+2. Buka terminal di folder `absensi-os`.
+3. Jalankan: `php -S localhost:8000 -t public`
+4. Buka http://localhost:8000
+
+### Opsi B: XAMPP
+1. Salin folder `absensi-os` ke `C:\xampp\htdocs\`
+2. Jalankan Apache di XAMPP Control Panel (MySQL tidak perlu).
+3. Buka http://localhost/absensi-os/public/
 
 Database `data/absensi.sqlite` dan data karyawan dibuat otomatis saat pertama dibuka.
+
+### Membuka dari ponsel
+1. Ponsel dan komputer harus satu jaringan Wi-Fi.
+2. Opsi A: jalankan `php -S 0.0.0.0:8000 -t public`
+3. Cek IP komputer (`ipconfig`), lalu buka `http://IP-KOMPUTER:8000` di ponsel.
+   Izinkan di firewall jika diminta.
 
 ## Cara pakai
 1. Pilih nama karyawan.
@@ -46,3 +58,17 @@ Database `data/absensi.sqlite` dan data karyawan dibuat otomatis saat pertama di
 - "Lokasi" berarti site penempatan karyawan, bukan verifikasi GPS.
 - Shift malam yang melewati pukul 00.00 belum didukung.
 - Untuk dipakai online: arahkan document root ke folder `public`.
+
+## Referensi / dokumentasi
+- PDO: https://www.php.net/manual/en/book.pdo.php
+- PDO SQLite: https://www.php.net/manual/en/ref.pdo-sqlite.php
+- Prepared statement: https://www.php.net/manual/en/pdo.prepare.php
+- Session: https://www.php.net/manual/en/book.session.php
+- htmlspecialchars: https://www.php.net/manual/en/function.htmlspecialchars.php
+- date: https://www.php.net/manual/en/function.date.php
+- Zona waktu: https://www.php.net/manual/en/function.date-default-timezone-set.php
+- Server bawaan PHP: https://www.php.net/manual/en/features.commandline.webserver.php
+- SQLite CREATE TABLE (UNIQUE): https://www.sqlite.org/lang_createtable.html
+- SQLite INSERT OR IGNORE: https://www.sqlite.org/lang_conflict.html
+- CSRF: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+- Media query CSS: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries
